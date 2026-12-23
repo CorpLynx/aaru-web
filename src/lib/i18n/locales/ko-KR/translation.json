@@ -1570,6 +1570,8 @@
 	"Members": "멤버",
 	"Members added successfully": "멤버 추가에 성공했습니다",
 	"Members of this group inherit access from its parent groups.": "이 그룹의 멤버는 상위 그룹의 접근 권한을 상속합니다.",
+	"Members only": "",
+	"Membership is by invitation.": "",
 	"Memories": "메모리",
 	"Memory": "메모리",
 	"Memory added successfully": "성공적으로 메모리가 추가되었습니다",
