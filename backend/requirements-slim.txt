@@ -50,7 +50,7 @@ asgiref==3.11.1
 
 # AI libraries
 tiktoken==0.13.0
-mcp==1.28.1
+mcp==1.30.0
 
 openai==2.29.0
 
