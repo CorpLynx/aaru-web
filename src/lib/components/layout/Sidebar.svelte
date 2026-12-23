@@ -93,6 +93,8 @@
 	import CheckIcon from '../icons/Check.svelte';
 	import MoreHorizontalIcon from './Sidebar/icons/MoreHorizontal.svelte';
 	import MobileSwipePanel from '../common/MobileSwipePanel.svelte';
+	// AARU: server status card above the user menu.
+	import ServerCard from '$lib/aaru/ServerCard.svelte';
 
 	const BREAKPOINT = 768;
 	const DEFAULT_PINNED_ITEMS = ['notes', 'workspace'];
@@ -1722,6 +1724,8 @@
 						class=" sidebar-bg-gradient-to-t bg-linear-to-t from-gray-50 dark:from-gray-950 to-transparent from-50% pointer-events-none absolute inset-0 -z-10 -mt-6"
 					></div>
 					<div class="flex flex-col">
+						<!-- AARU: server status card. -->
+						<ServerCard />
 						{#if $user !== undefined && $user !== null}
 							<UserMenu
 								role={$user?.role}
