@@ -150,6 +150,7 @@ from open_webui.models.models import Models, normalize_model_tags
 from open_webui.models.groups import Groups, resolve_group_default_models
 from open_webui.models.users import Users
 from open_webui.routers import (
+    aaru_status,
     apps,
     analytics,
     audio,
@@ -903,6 +904,8 @@ app.include_router(utils.router, prefix='/api/v1/utils', tags=['utils'])
 app.include_router(terminals.router, prefix='/api/v1/terminals', tags=['terminals'])
 app.include_router(automations.router, prefix='/api/v1/automations', tags=['automations'])
 app.include_router(calendar.router, prefix='/api/v1/calendars', tags=['calendars'])
+# AARU: public service status for the sidebar and, later, the website.
+app.include_router(aaru_status.router, prefix='/api/status', tags=['status'])
 
 # SCIM 2.0 API for identity management
 if ENABLE_SCIM:

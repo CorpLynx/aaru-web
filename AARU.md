@@ -101,6 +101,23 @@ without an image rebuild.
 `CHANGELOG.md`, which feeds the "What's new" dialog, now records Aaru's changes. Open WebUI's
 history up to 0.12.3 moved to `docs/OPEN_WEBUI_CHANGELOG.md`, unchanged.
 
+### Service status
+
+Design source: `CorpLynx/aaru` → `design/specs/live-data-api.md` and `openwebui.md` (shared sidebar).
+
+New files:
+
+- `backend/open_webui/routers/aaru_status.py`: public `GET /api/status`. It reports whether the web app
+  and its model gateway respond, cached for 15 s. It names no models, addresses or users. A model that
+  fails to load behind a working gateway is not detected. The spec's throughput, queue, uptime,
+  capacity and incident fields are left out until something measures them.
+- `src/lib/aaru/status.ts`, `ServerCard.svelte`: the sidebar card. It polls every 15 s while the tab is
+  visible and reports the server as offline after two failed checks in a row.
+- Tests: `backend/open_webui/test/aaru/test_aaru_status.py` and `src/lib/aaru/status.test.ts`.
+
+Edited upstream files: `backend/open_webui/main.py` (router) and
+`src/lib/components/layout/Sidebar.svelte` (card above the user menu).
+
 ## Building
 
 ### Deployable image
