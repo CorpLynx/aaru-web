@@ -676,12 +676,15 @@ async def join_channel(sid, data):
     if not user:
         return
 
-    # Join all the channels only if user has channels permission
-    if user.role == 'admin' or await has_permission(user.id, 'features.channels', await Config.get('user.permissions')):
-        channels = await Channels.get_channels_by_user_id(user.id)
-        log.debug('channels=%r', channels)
-        for channel in channels:
-            await sio.enter_room(sid, f'channel:{channel.id}')
+    # Track the socket like a sign-in, so archiving the user also closes it.
+    if not await user_join(sid, data):
+        return
+
+
+async def has_notes_access(user_id: str, role: str) -> bool:
+    if not await Config.get('notes.enable'):
+        return False
+    return role == 'admin' or await has_permission(user_id, 'features.notes', await Config.get('user.permissions'))
 
 
 @sio.on('join-note')
@@ -698,9 +701,10 @@ async def join_note(sid, data):
     if not user:
         return
 
-    if user.role != 'admin' and not await has_permission(
-        user.id, 'features.notes', await Config.get('user.permissions')
-    ):
+    if not await user_join(sid, data):
+        return
+
+    if not await has_notes_access(user.id, user.role):
         return
 
     note = await Notes.get_note_by_id(data['note_id'])
@@ -723,6 +727,21 @@ async def join_note(sid, data):
 
     log.debug('Joining note %s for user %s', note.id, user.id)
     await sio.enter_room(sid, f'note:{note.id}')
+
+    current = await Notes.get_note_by_id(note.id)
+    if user.role != 'admin' and (
+        current is None
+        or (
+            user.id != current.user_id
+            and not await AccessGrants.has_access(
+                user_id=user.id,
+                resource_type='note',
+                resource_id=note.id,
+                permission='read',
+            )
+        )
+    ):
+        await sio.leave_room(sid, f'note:{note.id}')
 
 
 @sio.on('events:channel')
@@ -829,6 +848,10 @@ async def chat_events(sid, data):
             else:
                 chat_ids.add(chat_id)
             SESSION_POOL[sid] = {**session, 'chat_ids': list(chat_ids)}
+        # A revoke during the join misses the session pool scan.
+        if event_type == 'join' and not await Chats.get_accessible_chat_by_id(chat_id, reader):
+            await chat_events(sid, {'chat_id': chat_id, 'data': {'type': 'leave'}})
+            return False
         await publish_chat_presence(chat_id)
         return True
 
@@ -899,9 +922,7 @@ async def ydoc_document_join(sid, data):
         document_id = normalize_document_id(data['document_id'])
 
         if document_id.startswith('note:'):
-            if user.get('role') != 'admin' and not await has_permission(
-                user.get('id'), 'features.notes', await Config.get('user.permissions')
-            ):
+            if not await has_notes_access(user.get('id'), user.get('role')):
                 return
 
             note_id = document_id.split(':')[1]
@@ -1071,6 +1092,8 @@ async def yjs_document_update(sid, data):
             return
 
         if document_id.startswith('note:'):
+            if not await has_notes_access(user.get('id'), user.get('role')):
+                return
             note_id = document_id.split(':')[1]
             note = await Notes.get_note_by_id(note_id)
             if not note:

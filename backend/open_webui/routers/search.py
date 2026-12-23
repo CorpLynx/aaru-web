@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query
 from open_webui.internal.db import get_async_session
 from open_webui.models.access_grants import AccessGrant, AccessGrants
 from open_webui.models.channels import ChannelMember, Channels
-from open_webui.models.chats import Chat, chat_message_list, chat_search_content_query
+from open_webui.models.chats import Chat, chat_message_list
 from open_webui.models.config import Config
 from open_webui.models.folders import Folder
 from open_webui.models.groups import Groups
