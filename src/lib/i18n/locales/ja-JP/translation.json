@@ -1582,6 +1582,8 @@
 	"Members": "メンバー",
 	"Members added successfully": "メンバーを正常に追加しました",
 	"Members of this group inherit access from its parent groups.": "このグループのメンバーは、親グループからアクセス権を継承します。",
+	"Members only": "",
+	"Membership is by invitation.": "",
 	"Memories": "メモリー",
 	"Memory": "メモリ",
 	"Memory added successfully": "メモリに追加されました。",
