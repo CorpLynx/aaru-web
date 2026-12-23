@@ -322,6 +322,7 @@
 			className="whitespace-nowrap rounded-sm cursor-pointer hover:underline decoration-dotted underline-offset-4 focus-visible:outline focus-visible:outline-offset-2"
 			placement="bottom"
 			interactive
+			allowHTML={true}
 			tippyOptions={{
 				trigger: 'mouseenter focus click',
 				appendTo: () => document.body,

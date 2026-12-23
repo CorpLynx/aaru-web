@@ -21,6 +21,24 @@ git fetch upstream
 | Date       | Upstream version     | Notes                                    |
 | ---------- | -------------------- | ---------------------------------------- |
 | 2026-10-22 | 0.12.3 (`91ea4e342`) | Base for Aaru; standalone repo from here |
+| 2026-12-23 | up to 0.14.1         | Security fixes only, see below           |
+
+### Security fixes taken from upstream (2026-12-23)
+
+Upstream published advisories on 2026-12-17 that affect 0.12.3. Fixes that applied are cherry-picked
+(`git log --grep "cherry picked from"`). Five are ports, because upstream's code had moved on.
+
+| Severity | Advisories                                                                                        | How           |
+| -------- | ------------------------------------------------------------------------------------------------- | ------------- |
+| High     | GHSA-67rj-44q7-wxp2 (script through a chat link), GHSA-mr2p-7qj4-wg92 (HTML in calendar titles)   | Cherry-picked |
+| Medium   | GHSA-xq59, GHSA-ph3r, GHSA-p6h7, GHSA-mqmp, GHSA-mcw4, GHSA-hgqf, GHSA-h934, GHSA-g4p6, GHSA-fj69 | Cherry-picked |
+| Medium   | GHSA-cqhx, GHSA-8j6j, GHSA-79v5, GHSA-2vmf                                                        | Cherry-picked |
+| Low      | GHSA-782x                                                                                         | Cherry-picked |
+| Medium   | GHSA-7f97, GHSA-vv6c, GHSA-2r6p, GHSA-qr5w                                                        | Ported        |
+| Low      | GHSA-93p5                                                                                         | Ported        |
+
+Not fixed: GHSA-2f84-pc75-783h (medium). It affects only connections to a Terminals orchestrator older
+than 0.4.0, and the fix is part of a 66-file rewrite. Do not connect one until it is taken.
 
 ## License
 
