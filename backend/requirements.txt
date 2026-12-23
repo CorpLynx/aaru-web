@@ -61,7 +61,7 @@ opensearch-py==3.2.0
 transformers==5.25.0
 sentence-transformers==5.6.0
 accelerate==1.13.0
-pyarrow==23.0.1 # AARU: 20.x has CVE-2026-25087; Aaru builds amd64 only
+pyarrow==24.0.0 # AARU: 20.x has CVE-2026-25087, and datasets 5.1+ needs 24; Aaru builds amd64 only
 einops==0.8.2 
 
 ftfy==6.3.1
@@ -147,3 +147,6 @@ opentelemetry-instrumentation-system-metrics==0.63b1
 # AARU: floors for transitive dependencies with fixed CVEs (Trivy gate).
 fsspec>=2026.6.0 # CVE-2026-104851
 soupsieve>=4.0.0 # CVE-2026-126190
+# AARU: colbert-ai leaves datasets unbounded. Without a floor the resolver picks 1.1.1, which
+# crashes on import. transformers 5.25 needs huggingface-hub 2, which datasets supports from 5.1.
+datasets>=5.1.0
